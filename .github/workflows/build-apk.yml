@@ -32,6 +32,19 @@ jobs:
       - name: Prepare Direct APK File
         run: cp app/build/outputs/apk/debug/app-debug.apk ./محاكي_ستاجات_الهضمية_Cortex_Team-v1.0.0.apk
 
+      - name: Save APK to apk-output branch for Direct API Download
+        run: |
+          mkdir -p /tmp/apk_out
+          cp ./محاكي_ستاجات_الهضمية_Cortex_Team-v1.0.0.apk /tmp/apk_out/app.apk
+          cd /tmp/apk_out
+          git init
+          git config user.name "HTML-to-APK-Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git checkout -b apk-output
+          git add app.apk
+          git commit -m "APK Build #${{ github.run_number }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" apk-output
+
       - name: Publish Direct Downloadable APK Release
         uses: softprops/action-gh-release@v2
         with:
