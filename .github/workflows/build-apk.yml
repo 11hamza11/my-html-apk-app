@@ -30,12 +30,12 @@ jobs:
         run: gradle assembleDebug
 
       - name: Prepare Direct APK File
-        run: cp app/build/outputs/apk/debug/app-debug.apk ./محاكي_ستاجات_الهضمية_Cortex_Team-v1.0.0.apk
+        run: cp app/build/outputs/apk/debug/app-debug.apk ./HTML_إلى_APK_ستوديو_PRO_محوّل-v1.0.0.apk
 
       - name: Save APK to apk-output branch for Direct API Download
         run: |
           mkdir -p /tmp/apk_out
-          cp ./محاكي_ستاجات_الهضمية_Cortex_Team-v1.0.0.apk /tmp/apk_out/app.apk
+          cp ./HTML_إلى_APK_ستوديو_PRO_محوّل-v1.0.0.apk /tmp/apk_out/app.apk
           cd /tmp/apk_out
           git init
           git config user.name "HTML-to-APK-Bot"
@@ -49,12 +49,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          name: "محاكي ستاجات الهضمية Cortex Team v1.0.0 (Build #${{ github.run_number }})"
+          name: "HTML إلى APK ستوديو PRO — محوّل  v1.0.0 (Build #${{ github.run_number }})"
           files: |
-            ./محاكي_ستاجات_الهضمية_Cortex_Team-v1.0.0.apk
-
-      - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: محاكي_ستاجات_الهضمية_Cortex_Team-APK-v1.0.0
-          path: ./محاكي_ستاجات_الهضمية_Cortex_Team-v1.0.0.apk
+            ./HTML_إلى_APK_ستوديو_PRO_محوّل-v1.0.0.apk

@@ -28,5 +28,4 @@ android {
 }
 
 dependencies {
-    // Pure lightweight Android WebView - zero heavy dependencies!
 }
